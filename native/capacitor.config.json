@@ -1,0 +1,6 @@
+{
+  "appId": "com.bassroom.tuner",
+  "appName": "bassroom.",
+  "webDir": "www",
+  "ios": { "contentInset": "never" }
+}

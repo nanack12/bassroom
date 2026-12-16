@@ -1,0 +1,283 @@
+@media (max-width: 700px) {
+  .shell {
+    max-width: 480px;
+    gap: 19px;
+    padding-top: calc(16px + env(safe-area-inset-top));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .brand h1 {
+    font-size: 29px;
+  }
+  .mark {
+    height: 22px;
+  }
+  .topbar .icon-button {
+    width: 39px;
+    height: 39px;
+  }
+  .controlbar {
+    padding-bottom: 15px;
+  }
+  .preset-trigger strong {
+    font-size: 18px;
+  }
+  .preset-trigger small {
+    font-size: 12px;
+  }
+  .segmented button {
+    padding: 7px 12px;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .tuner {
+    width: 100%;
+    gap: 11px;
+  }
+  .reading {
+    gap: 5px;
+  }
+  .note {
+    font-size: 68px;
+  }
+  .frequency {
+    font-size: 15px;
+  }
+  .cents {
+    font-size: 22px;
+    min-height: 27px;
+  }
+  .meter {
+    min-height: 103px;
+    margin: 0;
+  }
+  .meter .direction {
+    bottom: 7px;
+  }
+  .axis {
+    top: 64px;
+  }
+  .ticks {
+    top: 20px;
+  }
+  .needle {
+    top: 10px;
+    height: 49px;
+  }
+  .center-zone {
+    height: 49px;
+    top: 6px;
+  }
+  .status {
+    font-size: 14px;
+    min-height: 19px;
+  }
+  .detail {
+    margin-top: -8px;
+    min-height: 14px;
+  }
+  .input-meter {
+    margin-top: -4px;
+  }
+  .instrument {
+    width: 100%;
+    height: clamp(230px, 34vh, 330px);
+    gap: 22px;
+    justify-content: center;
+  }
+  .headstock {
+    height: 100%;
+    flex: 0 0 auto;
+    max-width: 60%;
+    width: auto;
+  }
+  .headstock svg {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+  .strings {
+    gap: 8px;
+    width: 84px;
+    max-height: 100%;
+  }
+  .string {
+    min-height: 42px;
+    border-radius: 10px;
+    padding: 6px 10px;
+  }
+  .string .string-note {
+    font-size: 18px;
+  }
+  .string small {
+    font-size: 10px;
+  }
+  .bottom {
+    padding-top: 13px;
+    gap: 8px;
+  }
+  .mic-button {
+    min-height: 47px;
+    max-width: none;
+  }
+  .demo-button {
+    min-height: 47px;
+    padding: 12px 14px;
+  }
+  .privacy {
+    margin-top: -10px;
+  }
+  .sheet {
+    border-radius: 16px !important;
+  }
+  .sheet-body {
+    padding: 16px;
+  }
+  .chip {
+    padding: 5px;
+    font-size: 10px;
+  }
+}
+@media (min-width: 701px) {
+  .shell {
+    padding-top: 38px;
+    min-height: 100dvh;
+    justify-content: center;
+  }
+  .controlbar {
+    margin-top: 3px;
+  }
+  .workspace {
+    min-height: 445px;
+  }
+  .instrument {
+    max-height: 540px;
+  }
+  .headstock {
+    max-width: 265px;
+  }
+  .strings {
+    width: 108px;
+  }
+  .status {
+    margin-top: 3px;
+  }
+}
+@media (max-height: 780px) and (max-width: 700px) {
+  .shell {
+    gap: 13px;
+  }
+  .workspace {
+    gap: 6px;
+  }
+  .note {
+    font-size: 57px;
+  }
+  .instrument {
+    height: 220px;
+  }
+  .tuner {
+    gap: 7px;
+  }
+  .controlbar {
+    padding-bottom: 11px;
+  }
+  .instrument[data-count='6'] .strings {
+    gap: 4px;
+  }
+  .instrument[data-count='6'] .string {
+    min-height: 31px;
+    padding: 4px 10px;
+  }
+  .instrument[data-count='5'] .strings {
+    gap: 5px;
+  }
+  .instrument[data-count='5'] .string {
+    min-height: 36px;
+  }
+  .input-meter {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@media (max-width: 700px) {
+  .shell {
+    gap: 14px;
+    padding-top: calc(13px + env(safe-area-inset-top));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .workspace {
+    gap: 7px;
+  }
+  .tuner {
+    gap: 9px;
+  }
+  .reading {
+    gap: 4px;
+  }
+  .meter {
+    min-height: 110px;
+  }
+  .axis {
+    top: 62px;
+  }
+  .direction {
+    bottom: 7px;
+  }
+  .instrument {
+    height: clamp(205px, 29vh, 282px);
+  }
+  .strings {
+    transform: translateY(-29px);
+  }
+  .instrument[data-count='5'] .strings {
+    gap: 6px;
+  }
+  .instrument[data-count='5'] .string {
+    min-height: 36px;
+  }
+  .instrument[data-count='6'] .strings {
+    gap: 5px;
+    transform: translateY(-10px);
+  }
+  .instrument[data-count='6'] .string {
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+  .instrument[data-count='6'] .string-note {
+    font-size: 16px;
+  }
+  .bottom {
+    padding-top: 11px;
+  }
+  .privacy {
+    margin-top: -8px;
+  }
+}
+@media (max-height: 780px) and (max-width: 700px) {
+  .shell {
+    gap: 11px;
+  }
+  .tuner {
+    gap: 7px;
+  }
+  .instrument {
+    height: 210px;
+  }
+  .note {
+    font-size: 57px;
+  }
+  .meter {
+    min-height: 108px;
+  }
+  .privacy {
+    margin-top: -6px;
+  }
+}

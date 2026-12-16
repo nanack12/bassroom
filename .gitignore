@@ -1,0 +1,16 @@
+node_modules/
+dist/
+native/node_modules/
+native/www/
+coverage/
+*.log
+.sites-runtime/
+.openai/
+.env*
+!.env.example
+.npmrc
+*.pem
+*.p12
+*.p8
+*.key
+*.mobileprovision

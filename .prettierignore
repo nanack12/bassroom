@@ -1,0 +1,6 @@
+node_modules
+dist
+native/www
+native/ios
+package-lock.json
+native/package-lock.json

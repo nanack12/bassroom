@@ -1,0 +1,75 @@
+.instrument {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  position: relative;
+}
+.headstock {
+  min-width: 0;
+  flex: 1;
+  max-width: 286px;
+  filter: drop-shadow(0 12px 20px #0004);
+}
+.headstock svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.strings {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-self: center;
+  width: 96px;
+  flex-shrink: 0;
+}
+.string {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  min-height: 53px;
+  background: var(--surface);
+  border: 1px solid #353940;
+  border-radius: 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.string .string-note {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.string small {
+  font-size: 11px;
+  color: #a0a6af;
+  font-variant-numeric: tabular-nums;
+}
+.string.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #182821;
+  box-shadow: 0 4px 22px #9bdec611;
+}
+.string.active small {
+  color: #263d34;
+}
+.string.done:not(.active) {
+  border-color: #527b6d;
+  color: var(--accent);
+}
+.headstock .wire {
+  transition: stroke 0.2s;
+}
+.headstock .wire.active {
+  stroke: #9bdec6;
+  filter: drop-shadow(0 0 2px #9bdec6);
+}
+.headstock .post-active {
+  stroke: #9bdec6;
+  stroke-width: 2.1;
+}
+.strings {
+  transform: translateY(-48px);
+}
