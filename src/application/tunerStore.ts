@@ -9,6 +9,7 @@ import {
   type Preset,
   type Settings,
 } from '../domain/tuning';
+import type { PitchListener } from './ports';
 import { TunerSession, type TuningReading } from './tunerSession';
 import { createAudioEngine } from '../infrastructure/audio/factory';
 import { BrowserStorage } from '../infrastructure/storage/browserStorage';
@@ -51,6 +52,7 @@ const engine = createAudioEngine(),
   session = new TunerSession();
 let wakeLock: WakeLockSentinel | null = null;
 let startGeneration = 0;
+let captures = 0; // while > 0 the tuner session ignores frames (a dialog is listening)
 const get = useTunerStore.getState,
   set = useTunerStore.setState;
 async function requestWake() {
@@ -91,7 +93,7 @@ function demoReading() {
 }
 engine.subscribe((frame) => {
   const s = get();
-  if (s.mode !== 'live') return;
+  if (s.mode !== 'live' || captures > 0) return;
   const reading = session.update(
     frame,
     s.preset,
@@ -154,6 +156,28 @@ export const tunerActions = {
     session.reset();
     releaseWake();
     set({ mode: 'idle', reading: null, message: null });
+  },
+  /**
+   * Let a dialog listen to raw pitch frames (e.g. to pick a root note by playing it).
+   * Starts the mic if needed and stops it again on release. Resolves null if it cannot start.
+   */
+  async listen(listener: PitchListener) {
+    let started = false;
+    if (get().mode !== 'live' && get().mode !== 'starting') {
+      await this.toggleMic();
+      if (get().mode !== 'live') return null;
+      started = true;
+    }
+    captures++;
+    const off = engine.subscribe(listener);
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      off();
+      captures--;
+      if (started && get().mode === 'live') this.stop();
+    };
   },
   toggleDemo() {
     if (get().mode === 'starting') return;

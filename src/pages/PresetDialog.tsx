@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { tunerActions, useTunerStore } from '../application/tunerStore';
 import {
@@ -11,6 +11,7 @@ import {
   type StringCount,
 } from '../domain/tuning';
 import { Dialog } from '../components/Dialog';
+import { NoteLock } from '../domain/noteLock';
 
 export function PresetDialog({
   onClose,
@@ -117,6 +118,51 @@ export function CustomDialog({
     setNotes(transposeTo(next.notes, nextRoot));
     if (!nameEdited) setName(transposedName(next, nextRoot, notation));
   };
+  const [listening, setListening] = useState(false),
+    [heard, setHeard] = useState<number | null>(null),
+    [rootMessage, setRootMessage] = useState('');
+  // Frames arrive ~60x/s; keep the latest closure in a ref so the listener never re-subscribes.
+  const latest = useRef({ base, apply });
+  latest.current = { base, apply };
+  useEffect(() => {
+    if (!listening) return;
+    const lock = new NoteLock();
+    let release: (() => void) | null = null,
+      cancelled = false;
+    void tunerActions
+      .listen((frame) => {
+        const { note, locked } = lock.update(
+          frame.frequency,
+          frame.confidence,
+          performance.now(),
+          useTunerStore.getState().settings.reference,
+        );
+        setHeard(note);
+        if (!locked || note === null) return;
+        const { base, apply } = latest.current;
+        if (note < MIN_NOTE || note > maxRoot(base.notes)) {
+          setRootMessage(`${noteLabel(note, notation)}은(는) 지원 범위를 벗어납니다. 다시 쳐 주세요.`);
+          lock.reset();
+          return;
+        }
+        apply(base, note);
+        setRootMessage('');
+        setListening(false);
+      })
+      .then((stop) => {
+        if (cancelled) stop?.();
+        else if (stop) release = stop;
+        else {
+          setRootMessage(useTunerStore.getState().message ?? '마이크를 켤 수 없습니다.');
+          setListening(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+      release?.();
+      setHeard(null);
+    };
+  }, [listening, notation]);
   const rootOptions = Array.from({ length: maxRoot(base.notes) - MIN_NOTE + 1 }, (_, i) => i + MIN_NOTE);
   return (
     <Dialog title="커스텀 튜닝" onClose={onClose}>
@@ -178,9 +224,10 @@ export function CustomDialog({
             ))}
           </select>
         </label>
-        <label className="field">
-          기준음 (가장 낮은 현)
+        <div className="field">
+          <label htmlFor="root-note">기준음 (가장 낮은 현)</label>
           <select
+            id="root-note"
             aria-label="기준음"
             value={root}
             onChange={(e) => apply(base, Number(e.target.value))}
@@ -191,7 +238,45 @@ export function CustomDialog({
               </option>
             ))}
           </select>
-        </label>
+          <div className="root-tools">
+            <button
+              type="button"
+              className="secondary"
+              aria-pressed={listening}
+              onClick={() => {
+                setRootMessage('');
+                setListening((v) => !v);
+              }}
+            >
+              {listening ? '듣는 중… (취소)' : '🎤 마이크로 잡기'}
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              aria-label="반음 내리기"
+              disabled={root <= MIN_NOTE}
+              onClick={() => apply(base, root - 1)}
+            >
+              −½
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              aria-label="반음 올리기"
+              disabled={root >= maxRoot(base.notes)}
+              onClick={() => apply(base, root + 1)}
+            >
+              +½
+            </button>
+          </div>
+          <p className="muted root-status" role="status" aria-live="polite">
+            {listening
+              ? `${rootMessage ? rootMessage + ' ' : ''}가장 낮은 개방현을 쳐 주세요 · 인식: ${
+                  heard === null ? '—' : noteLabel(heard, notation)
+                }`
+              : rootMessage}
+          </p>
+        </div>
         {notes.map((note, i) => (
           <label className="custom-note" key={i}>
             {count - i}번 현
