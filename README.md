@@ -35,21 +35,22 @@ PWA의 서비스 워커는 빌드 시 실제 Vite 출력 파일에 맞는 버전
 
 라우팅은 튜닝 화면을 유지하는 대화상자 상태로 처리한다. 페이지 수가 늘어날 때 React Router를 도입할 수 있도록 화면 컴포넌트를 분리했다. 독립적인 화면별 CSS를 사용하며 아직 CSS Modules 도입은 필수 사항이 아니다. 현재 PWA 플러그인은 별도 외부 패키지 대신 실제 빌드 자산 목록을 생성하는 단순 Vite 플러그인이다.
 
-## iOS (다음 단계)
+## iOS
 
-macOS, Xcode, 지원 Node 버전이 필요하다. 웹 빌드 완료 후:
+`native/ios`에 Capacitor 8과 Swift Package Manager를 사용하는 Xcode 프로젝트가 있다. 배포 대상은 iOS 15 이상이며 빌드에는 macOS, Xcode 26 이상, Node.js 22 이상이 필요하다. 저장소 루트에서 다음 명령을 실행한다.
 
 ```sh
-cd native
-npm install
-npm run add:ios
-npm run sync
-npm run open
+npm ci
+npm --prefix native ci
+npm run native:sync
+npm --prefix native run open
 ```
 
-Xcode App Target의 Info에서 `NSMicrophoneUsageDescription`을 추가하고 물리 iPhone에서 권한 및 피치 정확도를 검증한다. 예시 설명: `베이스의 음정을 확인하기 위해 마이크를 사용합니다.` 앱 ID 및 Apple 서명 팀을 선택한 뒤 실기기와 TestFlight를 검토한다.
+`native:sync`는 웹 앱을 새로 빌드한 뒤 iOS 앱에 포함한다. Windows에서도 이 단계까지 실행할 수 있다. GitHub 기본 브랜치에 워크플로가 반영되면 Actions의 **Verify iOS build**를 수동으로 실행해 macOS에서 서명 없이 Release 빌드를 검증할 수 있다. 실기기에 설치하려면 Xcode에서 `App` 타깃의 Signing & Capabilities에 Apple 개발자 팀을 지정하고 `com.bassroom.tuner` 번들 ID의 등록 상태를 확인한다.
 
-`AudioEngine` 포트 및 `createAudioEngine` 팩토리로 Swift AVAudioEngine 기반 구현체를 삽입할 수 있다. 현재 실제 네이티브 플러그인 및 iOS 빌드/서명/배포는 미완성이다. 네이티브 햅틱·오디오 인터럽션·백그라운드 복귀·설정 저장 어댑터도 실기기에서 후속 검증한다.
+첫 실기기 빌드에서 마이크 권한 허용·거부, 4현 E1과 5현 B0 검출, 커스텀 기준음 잡기, 백그라운드 진입 시 마이크 해제, 복귀 후 재시작을 확인한다. 마이크 입력은 WKWebView의 `getUserMedia`로 받고 Web Audio로 처리한다. 이후 Xcode에서 Archive를 만든 뒤 TestFlight에 업로드한다.
+
+App Store Connect에 입력할 공개 개인정보 처리방침 URL에는 [앱에 포함된 정책](public/privacy.html)을 배포한다. 앱 설정에서도 같은 문서를 열 수 있다. 배포 시점의 제출 SDK 요건은 [Apple 제출 요건](https://developer.apple.com/support/upcoming-requirements/)에서 확인한다.
 
 ## 검증 범위
 

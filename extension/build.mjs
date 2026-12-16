@@ -28,7 +28,7 @@ export function chromeExtension() {
       emit('manifest.json', JSON.stringify(manifest, null, 2) + '\n');
       for (const file of ['launcher.js', 'window.css', ...Object.values(icons)])
         emit(file, readFileSync('extension/' + file));
-      for (const file of ['audio-worklet.js', 'icon.svg'])
+      for (const file of ['audio-worklet.js', 'icon.svg', 'privacy.html'])
         emit(file, readFileSync('public/' + file));
     },
   };

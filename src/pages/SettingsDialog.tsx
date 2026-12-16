@@ -115,9 +115,16 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
       >
         기본값으로 초기화
       </button>
+      {location.protocol === 'http:' || location.protocol === 'https:' ? (
+        <p className="muted">
+          웹 앱 설치: Chrome의 설치 메뉴 또는 iPhone Safari의 공유 메뉴에서 홈 화면에 추가할 수
+          있습니다.
+        </p>
+      ) : null}
       <p className="muted">
-        웹 앱 설치: Chrome의 설치 메뉴 또는 iPhone Safari의 공유 메뉴에서 홈 화면에 추가할 수
-        있습니다.
+        <a className="privacy-link" href="./privacy.html">
+          개인정보 처리방침
+        </a>
       </p>
     </Dialog>
   );

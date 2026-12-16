@@ -3,17 +3,18 @@
   "private": true,
   "version": "0.2.0",
   "type": "module",
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
-    "copy": "node copy-web.mjs",
-    "add:ios": "npm run copy && cap add ios",
+    "copy": "npm --prefix .. run build && node copy-web.mjs",
+    "add:ios": "npm run copy && cap add ios --packagemanager SPM",
     "sync": "npm run copy && cap sync ios",
     "open": "cap open ios"
   },
   "dependencies": {
-    "@capacitor/core": "^7.0.0",
-    "@capacitor/ios": "^7.0.0"
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.0.0"
+    "@capacitor/cli": "8.7.1"
   }
 }

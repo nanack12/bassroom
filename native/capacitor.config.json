@@ -2,5 +2,5 @@
   "appId": "com.bassroom.tuner",
   "appName": "bassroom.",
   "webDir": "www",
-  "ios": { "contentInset": "never" }
+  "ios": { "backgroundColor": "#191a1d", "contentInset": "never" }
 }
