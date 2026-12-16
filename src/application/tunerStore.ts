@@ -238,7 +238,8 @@ export function currentLabel() {
 export function installLifecycleHandlers() {
   const stop = () => tunerActions.stop();
   const visibility = () => {
-    if (document.hidden && get().mode === 'live') stop();
+    const { mode } = get();
+    if (document.hidden && (mode === 'live' || mode === 'starting')) stop();
   };
   window.addEventListener('pagehide', stop);
   document.addEventListener('visibilitychange', visibility);

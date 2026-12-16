@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { chromeExtension } from './extension/build.mjs';
 
 // Generate a versioned Service Worker from Vite's actual production assets.
 function offlineAssets() {
@@ -29,8 +30,15 @@ function offlineAssets() {
     },
   };
 }
-export default defineConfig({
-  base: './',
-  plugins: [react(), offlineAssets()],
-  build: { target: 'es2022' },
+export default defineConfig(({ mode }) => {
+  const extension = mode === 'extension';
+  return {
+    base: './',
+    plugins: [react(), extension ? chromeExtension() : offlineAssets()],
+    build: {
+      target: 'es2022',
+      outDir: extension ? 'dist-extension' : 'dist',
+      copyPublicDir: !extension,
+    },
+  };
 });
