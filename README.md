@@ -2,6 +2,10 @@
 
 베이스 전용 React + TypeScript + Vite 웹 앱. 4·5·6현 자동/수동 튜닝, 커스텀 프리셋, 기준음·감도·허용 오차 설정, 로컬 마이크 처리 및 데모를 제공한다. UI는 기존 독자적 그래파이트 헤드스톡 시안을 유지한다.
 
+[bassroom. 웹 튜너 열기](https://nanack12.github.io/bassroom/)
+
+iPhone에서는 Safari로 웹 튜너를 열고 공유 메뉴에서 홈 화면에 추가할 수 있다. `main`에 푸시하면 GitHub Actions가 테스트와 빌드를 거쳐 웹 앱을 GitHub Pages에 배포한다.
+
 ## 개발
 
 Node.js 20.19 이상 (권장 22 또는 24 LTS).
