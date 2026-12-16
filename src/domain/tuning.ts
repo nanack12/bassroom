@@ -67,6 +67,18 @@ export function nearestString(hz: number, notes: readonly number[], reference = 
   });
   return best;
 }
+export const MIN_NOTE = 20;
+export const MAX_NOTE = 60;
+/** Move a preset so its lowest string becomes `root`, keeping every interval. */
+export const transposeTo = (notes: readonly number[], root: number) =>
+  notes.map((n) => n - notes[0] + root);
+/** Highest lowest-string note that keeps every string within the supported range. */
+export const maxRoot = (notes: readonly number[]) => MAX_NOTE - (notes[notes.length - 1] - notes[0]);
+export function transposedName(base: Preset, root: number, notation: Notation = 'sharp') {
+  const shift = root - base.notes[0];
+  const suffix = shift === 0 ? '' : ` ${shift > 0 ? '+' : ''}${shift}`;
+  return `${base.name}${suffix} (${noteLabel(root, notation, false)})`;
+}
 export function validateSettings(input: unknown): Settings {
   const v = (input && typeof input === 'object' ? input : {}) as Partial<Settings>;
   const ref = Number(v.reference);
@@ -91,6 +103,6 @@ export function validCustomPreset(input: unknown): input is Preset {
     p.name.length <= 30 &&
     Array.isArray(p.notes) &&
     [4, 5, 6].includes(p.notes.length) &&
-    p.notes.every((n) => Number.isInteger(n) && n >= 20 && n <= 60)
+    p.notes.every((n) => Number.isInteger(n) && n >= MIN_NOTE && n <= MAX_NOTE)
   );
 }

@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { tunerActions, useTunerStore } from '../application/tunerStore';
-import { noteLabel, PRESETS, type StringCount } from '../domain/tuning';
+import {
+  maxRoot,
+  MIN_NOTE,
+  noteLabel,
+  PRESETS,
+  transposedName,
+  transposeTo,
+  type StringCount,
+} from '../domain/tuning';
 import { Dialog } from '../components/Dialog';
 
 export function PresetDialog({
@@ -91,14 +99,25 @@ export function CustomDialog({
   onClose: () => void;
   onDone: () => void;
 }) {
-  const notation = useTunerStore((s) => s.settings.notation),
-    defaults = (count: StringCount) => [
-      ...(PRESETS.find((p) => p.id === `std${count}`) ?? PRESETS[0]).notes,
-    ];
-  const [name, setName] = useState(''),
-    [count, setCount] = useState(initialCount),
-    [notes, setNotes] = useState(() => defaults(initialCount)),
+  const notation = useTunerStore((s) => s.settings.notation);
+  const basesFor = (n: StringCount) => PRESETS.filter((p) => p.notes.length === n);
+  const [count, setCount] = useState(initialCount),
+    [baseId, setBaseId] = useState(`std${initialCount}`),
+    [root, setRoot] = useState(() => basesFor(initialCount)[0].notes[0]),
+    [name, setName] = useState(() => transposedName(basesFor(initialCount)[0], basesFor(initialCount)[0].notes[0], notation)),
+    [nameEdited, setNameEdited] = useState(false),
+    [notes, setNotes] = useState(() => basesFor(initialCount)[0].notes),
     [error, setError] = useState('');
+  const bases = basesFor(count),
+    base = bases.find((p) => p.id === baseId) ?? bases[0];
+  // One place recomputes strings (and the suggested name) from base preset + root note.
+  const apply = (next: typeof base, nextRoot: number) => {
+    setBaseId(next.id);
+    setRoot(nextRoot);
+    setNotes(transposeTo(next.notes, nextRoot));
+    if (!nameEdited) setName(transposedName(next, nextRoot, notation));
+  };
+  const rootOptions = Array.from({ length: maxRoot(base.notes) - MIN_NOTE + 1 }, (_, i) => i + MIN_NOTE);
   return (
     <Dialog title="커스텀 튜닝" onClose={onClose}>
       <form
@@ -120,7 +139,10 @@ export function CustomDialog({
             required
             placeholder="나의 튜닝"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setNameEdited(true);
+            }}
           />
         </label>
         <label className="field">
@@ -128,14 +150,44 @@ export function CustomDialog({
           <select
             value={count}
             onChange={(e) => {
-              const next = Number(e.target.value) as StringCount;
-              setCount(next);
-              setNotes(defaults(next));
+              const n = Number(e.target.value) as StringCount;
+              setCount(n);
+              apply(basesFor(n)[0], basesFor(n)[0].notes[0]);
             }}
           >
             {[4, 5, 6].map((n) => (
               <option key={n} value={n}>
                 {n}현
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          기본 형태
+          <select
+            value={base.id}
+            onChange={(e) => {
+              const next = bases.find((p) => p.id === e.target.value) ?? base;
+              apply(next, Math.min(root, maxRoot(next.notes)));
+            }}
+          >
+            {bases.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} ({p.notes.map((n) => noteLabel(n, notation, false)).join(' ')})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          기준음 (가장 낮은 현)
+          <select
+            aria-label="기준음"
+            value={root}
+            onChange={(e) => apply(base, Number(e.target.value))}
+          >
+            {rootOptions.map((n) => (
+              <option key={n} value={n}>
+                {noteLabel(n, notation)}
               </option>
             ))}
           </select>
@@ -150,7 +202,7 @@ export function CustomDialog({
                 setNotes((prev) => prev.map((n, j) => (j === i ? Number(e.target.value) : n)))
               }
             >
-              {Array.from({ length: 41 }, (_, x) => x + 20).map((n) => (
+              {Array.from({ length: 41 }, (_, x) => x + MIN_NOTE).map((n) => (
                 <option key={n} value={n}>
                   {noteLabel(n, notation)}
                 </option>
@@ -158,7 +210,7 @@ export function CustomDialog({
             </select>
           </label>
         ))}
-        <p className="muted">낮은 현부터 높은 현 순서로 지정하세요.</p>
+        <p className="muted">기준음을 고르면 나머지 현이 자동 계산됩니다. 현마다 직접 고칠 수도 있습니다.</p>
         {error && (
           <p role="alert" className="form-error">
             {error}
