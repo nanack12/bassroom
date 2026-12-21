@@ -52,6 +52,9 @@ const engine = createAudioEngine(),
   session = new TunerSession();
 let wakeLock: WakeLockSentinel | null = null;
 let startGeneration = 0;
+// The completion chime is audible to the mic; ignore frames while it plays.
+const CHIME_MS = 450;
+let chimeUntil = 0;
 let captures = 0; // while > 0 the tuner session ignores frames (a dialog is listening)
 const get = useTunerStore.getState,
   set = useTunerStore.setState;
@@ -94,13 +97,18 @@ function demoReading() {
 engine.subscribe((frame) => {
   const s = get();
   if (s.mode !== 'live' || captures > 0) return;
+  const now = performance.now();
+  if (now < chimeUntil) {
+    session.keepAlive(now);
+    return;
+  }
   const reading = session.update(
     frame,
     s.preset,
     s.settings,
     s.selected,
     s.auto,
-    performance.now(),
+    now,
   );
   const completed = reading.completedNow
     ? [...new Set([...s.completed, reading.selected])]
@@ -108,7 +116,10 @@ engine.subscribe((frame) => {
   set({ reading, selected: reading.selected, completed });
   if (reading.completedNow) {
     if (s.settings.vibration && typeof navigator.vibrate === 'function') navigator.vibrate(45);
-    if (s.settings.sound) engine.playCompletionTone();
+    if (s.settings.sound) {
+      chimeUntil = now + CHIME_MS;
+      engine.playCompletionTone();
+    }
   }
 });
 engine.onEnded(() => {

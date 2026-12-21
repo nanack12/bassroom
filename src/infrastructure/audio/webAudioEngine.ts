@@ -133,15 +133,18 @@ export class WebAudioEngine implements AudioEngine {
   playCompletionTone() {
     const ctx = this.context;
     if (!ctx || ctx.state !== 'running') return;
-    const oscillator = ctx.createOscillator(),
-      gain = ctx.createGain(),
-      now = ctx.currentTime;
-    oscillator.frequency.value = 660;
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.05, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
-    oscillator.connect(gain).connect(ctx.destination);
-    oscillator.start();
-    oscillator.stop(now + 0.16);
+    // Two quick rising notes (G5, D6): a clear "done" that is not a harsh beep.
+    const start = ctx.currentTime;
+    [[784, 0], [1175, 0.09]].forEach(([hz, at]) => {
+      const oscillator = ctx.createOscillator(),
+        gain = ctx.createGain();
+      oscillator.frequency.value = hz;
+      gain.gain.setValueAtTime(0.0001, start + at);
+      gain.gain.exponentialRampToValueAtTime(0.16, start + at + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + at + 0.28);
+      oscillator.connect(gain).connect(ctx.destination);
+      oscillator.start(start + at);
+      oscillator.stop(start + at + 0.3);
+    });
   }
 }

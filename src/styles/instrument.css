@@ -55,6 +55,14 @@
 .string.active small {
   color: #263d34;
 }
+.string.done {
+  animation: chip-pop 0.4s ease-out;
+}
+@keyframes chip-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
 .string.done:not(.active) {
   border-color: #527b6d;
   color: var(--accent);

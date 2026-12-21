@@ -222,3 +222,53 @@
   font-size: 11px;
   color: var(--muted);
 }
+
+/* One-shot completion feedback. Plays when .tuned is added; opacity/transform only. */
+.meter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: inset 0 0 0 1.5px var(--accent), inset 0 0 34px #9bdec655;
+}
+.tuned .meter::after {
+  animation: done-flash 0.9s ease-out;
+}
+.tuned .note {
+  animation: done-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.tuned .status {
+  animation: done-rise 0.35s ease-out;
+}
+.tuned .center-zone {
+  animation: done-zone 0.9s ease-out;
+}
+@keyframes done-flash {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes done-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes done-rise {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes done-zone {
+  0%, 100% { background: #9bdec614; }
+  25% { background: #9bdec64d; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tuned .meter::after,
+  .tuned .note,
+  .tuned .status,
+  .tuned .center-zone,
+  .string.done {
+    animation: none;
+  }
+}

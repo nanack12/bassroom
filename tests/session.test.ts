@@ -55,4 +55,19 @@ describe('tuning session', () => {
     expect(read(a1, 600).hz).toBeNull();
     expect(read(a1, 650).selected).toBe(1);
   });
+  it('keeps the completed state through frames skipped while the chime plays', () => {
+    const s = new TunerSession();
+    const read = (t: number) => s.update(frame(e1), PRESETS[0], DEFAULTS, 0, true, t);
+    for (let t = 0; t <= 500; t += 50) read(t);
+    for (let t = 550; t <= 950; t += 50) s.keepAlive(t); // ~400 ms of skipped frames
+    const after = read(1000);
+    expect(after.tuned).toBe(true);
+    expect(after.completedNow).toBe(false); // no second chime
+  });
+  it('without keepAlive a long gap restarts the 500 ms hold', () => {
+    const s = new TunerSession();
+    const read = (t: number) => s.update(frame(e1), PRESETS[0], DEFAULTS, 0, true, t);
+    for (let t = 0; t <= 500; t += 50) read(t);
+    expect(read(1000).tuned).toBe(false);
+  });
 });

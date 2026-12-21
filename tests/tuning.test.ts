@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { maxRoot, noteLabel, PRESETS, transposedName, transposeTo, validCustomPreset } from '../src/domain/tuning';
+import { DEFAULTS, validateSettings, maxRoot, noteLabel, PRESETS, transposedName, transposeTo, validCustomPreset } from '../src/domain/tuning';
 
 const std4 = PRESETS.find((p) => p.id === 'std4')!;
 describe('transposeTo', () => {
@@ -34,5 +34,12 @@ describe('maxRoot / name / validity', () => {
     expect(transposedName(std4, 30)).toBe('Standard +2 (F♯)');
     expect(transposedName(std4, 26, 'flat')).toBe('Standard -2 (D)');
     expect(transposedName(std4, 28)).toBe('Standard (E)');
+  });
+});
+describe('completion sound setting', () => {
+  it('is on by default and when missing, but an explicit off is kept', () => {
+    expect(DEFAULTS.sound).toBe(true);
+    expect(validateSettings({}).sound).toBe(true);
+    expect(validateSettings({ sound: false }).sound).toBe(false);
   });
 });

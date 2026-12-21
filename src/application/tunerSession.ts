@@ -34,6 +34,10 @@ export class TunerSession {
     this.lastSignal = -Infinity;
     this.lastReading = null;
   }
+  /** Frames were deliberately skipped (completion chime playing): keep the hold state alive. */
+  keepAlive(now: number) {
+    if (this.lastReading) this.lastSignal = now;
+  }
   private resetStable() {
     this.stableSince = null;
     this.stableString = -1;

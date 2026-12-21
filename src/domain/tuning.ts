@@ -22,7 +22,7 @@ export const DEFAULTS: Settings = {
   sensitivity: 'normal',
   notation: 'sharp',
   vibration: true,
-  sound: false,
+  sound: true,
   wake: true,
 };
 export const PRESETS: Preset[] = [
@@ -88,7 +88,7 @@ export function validateSettings(input: unknown): Settings {
     sensitivity: v.sensitivity === 'high' || v.sensitivity === 'low' ? v.sensitivity : 'normal',
     notation: v.notation === 'flat' ? 'flat' : 'sharp',
     vibration: v.vibration !== false,
-    sound: v.sound === true,
+    sound: v.sound !== false,
     wake: v.wake !== false,
   };
 }
