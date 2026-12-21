@@ -4,13 +4,13 @@ dialog.sheet {
   background: var(--bg);
   color: var(--text);
   padding: 0;
-  border: 1px solid #41454b;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 24px 95px #0008;
+  box-shadow: 0 24px 95px var(--dialog-shadow);
   overflow: auto;
 }
 dialog::backdrop {
-  background: #090b10bd;
+  background: var(--backdrop);
   backdrop-filter: blur(5px);
 }
 .sheet-header {
@@ -60,9 +60,9 @@ dialog::backdrop {
   min-height: 67px;
 }
 .preset-row.active {
-  border: 1px solid #527b6d;
+  border: 1px solid var(--accent-border);
   border-radius: 12px;
-  background: #23352f;
+  background: var(--accent-surface);
 }
 .preset-row strong {
   font-size: 15px;
@@ -77,12 +77,12 @@ dialog::backdrop {
 .chip {
   font-size: 11px;
   border-radius: 4px;
-  background: #363a40;
+  background: var(--surface2);
   padding: 6px 7px;
   white-space: nowrap;
 }
 .preset-row.active .chip {
-  background: #3b5449;
+  background: var(--accent-chip);
 }
 .check {
   color: var(--accent);
@@ -111,7 +111,7 @@ dialog::backdrop {
 .field select,
 .field input,
 .note-select {
-  background: #24272b;
+  background: var(--control-bg);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 9px;
@@ -129,7 +129,7 @@ dialog::backdrop {
   width: 44px;
   height: 25px;
   border-radius: 20px;
-  background: #3b4148;
+  background: var(--control-fill);
   flex: none;
   cursor: pointer;
   transition: 0.15s;
@@ -142,11 +142,11 @@ dialog::backdrop {
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: #e4e6e7;
+  background: var(--switch-knob);
   transition: 0.15s;
 }
 .switch:checked {
-  background: #659d8b;
+  background: var(--switch-on);
 }
 .switch:checked:before {
   transform: translateX(19px);
@@ -165,7 +165,7 @@ dialog::backdrop {
 }
 .primary {
   background: var(--accent);
-  color: #172820;
+  color: var(--accent-ink);
 }
 .field {
   display: flex;
@@ -211,15 +211,15 @@ dialog::backdrop {
   min-width: 0;
 }
 .delete-preset {
-  color: #aeb6bf;
+  color: var(--text-secondary);
   font-size: 12px;
   padding: 10px 5px;
 }
 .delete-preset:hover {
-  color: #e9c184;
+  color: var(--warm);
 }
 .form-error {
-  color: #e9c184;
+  color: var(--warm);
   font-size: 13px;
   margin-top: 12px;
 }
@@ -258,7 +258,7 @@ dialog::backdrop {
   display: flex;
   justify-content: center;
   padding: 14px 0 6px;
-  background: #15171a;
+  background: var(--meter-bg);
   border: 1px solid var(--line);
   border-radius: 14px;
 }
@@ -283,7 +283,7 @@ dialog::backdrop {
   border-radius: 50%;
   background: var(--c);
   border: 2px solid transparent;
-  box-shadow: 0 0 0 1px #ffffff26;
+  box-shadow: 0 0 0 1px var(--swatch-outline);
 }
 .swatches button.selected {
   border-color: var(--accent);

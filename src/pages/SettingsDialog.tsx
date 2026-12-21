@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { tunerActions, useTunerStore } from '../application/tunerStore';
+import { tunerActions, useTunerStore, type ThemePreference } from '../application/tunerStore';
 import type { Settings } from '../domain/tuning';
 import { Dialog } from '../components/Dialog';
 
@@ -11,6 +11,7 @@ export function SettingsDialog({
   onLook: () => void;
 }) {
   const settings = useTunerStore((s) => s.settings),
+    theme = useTunerStore((s) => s.theme),
     [reference, setReference] = useState(String(settings.reference));
   const commit = () => {
     const value = Number(reference);
@@ -33,6 +34,14 @@ export function SettingsDialog({
         </span>
         <span aria-hidden="true">›</span>
       </button>
+      <label className="setting">
+        <strong>화면 테마</strong>
+        <select value={theme} onChange={(e) => tunerActions.setTheme(e.target.value as ThemePreference)}>
+          <option value="system">시스템 설정</option>
+          <option value="dark">어둡게</option>
+          <option value="light">밝게</option>
+        </select>
+      </label>
       <label className="setting">
         <span>
           <strong>기준음 A4</strong>

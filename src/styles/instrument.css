@@ -35,7 +35,7 @@
   padding: 10px 12px;
   min-height: 53px;
   background: var(--surface);
-  border: 1px solid #353940;
+  border: 1px solid var(--line);
   border-radius: 12px;
   transition: background 0.15s, border-color 0.15s;
 }
@@ -46,17 +46,17 @@
 }
 .string small {
   font-size: 11px;
-  color: #a0a6af;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .string.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #182821;
-  box-shadow: 0 4px 22px #9bdec611;
+  color: var(--accent-ink);
+  box-shadow: 0 4px 22px var(--accent-zone);
 }
 .string.active small {
-  color: #263d34;
+  color: var(--accent-ink);
 }
 .string.done {
   animation: chip-pop 0.4s ease-out;
@@ -67,18 +67,18 @@
   100% { transform: scale(1); }
 }
 .string.done:not(.active) {
-  border-color: #527b6d;
+  border-color: var(--accent-border);
   color: var(--accent);
 }
 .headstock .wire {
   transition: stroke 0.2s;
 }
 .headstock .wire.active {
-  stroke: #9bdec6;
-  filter: drop-shadow(0 0 2px #9bdec6);
+  stroke: var(--wire-active);
+  filter: drop-shadow(0 0 2px var(--wire-shadow));
 }
 .headstock .post-active {
-  stroke: #9bdec6;
+  stroke: var(--wire-active);
   stroke-width: 2.1;
 }
 .strings {

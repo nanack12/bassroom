@@ -67,18 +67,18 @@
 .meter {
   position: relative;
   min-height: 122px;
-  border: 1px solid #2d3035;
+  border: 1px solid var(--line);
   border-radius: 15px;
   overflow: hidden;
-  background: #15171a;
+  background: var(--meter-bg);
   margin: 4px 0 0;
   padding: 0 14px;
 }
 .meter-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(#34383d55 1px, transparent 1px),
-    linear-gradient(90deg, #34383d55 1px, transparent 1px);
+  background-image: linear-gradient(var(--meter-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--meter-grid) 1px, transparent 1px);
   background-size: 20px 20px;
   mask-image: linear-gradient(180deg, black, transparent 75%);
 }
@@ -88,9 +88,9 @@
   width: 6%;
   top: 9px;
   height: 57px;
-  background: #9bdec614;
-  border-left: 1px solid #9bdec633;
-  border-right: 1px solid #9bdec633;
+  background: var(--accent-zone);
+  border-left: 1px solid var(--accent-zone-edge);
+  border-right: 1px solid var(--accent-zone-edge);
 }
 .ticks {
   position: absolute;
@@ -105,11 +105,11 @@
 .ticks i {
   width: 1px;
   height: 14px;
-  background: #5f6670;
+  background: var(--tick);
 }
 .ticks i.major {
   height: 27px;
-  background: #7f858d;
+  background: var(--tick-major);
 }
 .ticks i.center {
   background: var(--accent);
@@ -126,7 +126,7 @@
   left: 50%;
   transform: translateX(-50%);
   transition: left 100ms linear, background 0.16s;
-  box-shadow: 0 0 12px #e9c18433;
+  box-shadow: 0 0 12px var(--warm-glow);
 }
 .needle i {
   display: block;
@@ -140,7 +140,7 @@
   background: inherit;
 }
 .needle.inactive {
-  background: #666c75;
+  background: var(--needle-idle);
   opacity: 0.75;
   box-shadow: none;
 }
@@ -152,7 +152,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  color: #a0a6af;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .direction {
@@ -173,7 +173,7 @@
   font-size: 16px;
   font-weight: 600;
   text-align: center;
-  color: #c5cbd3;
+  color: var(--text-secondary);
   min-height: 22px;
   line-height: 1.35;
 }
@@ -191,7 +191,7 @@
 }
 .tuned .needle {
   background: var(--accent);
-  box-shadow: 0 0 12px #9bdec650;
+  box-shadow: 0 0 12px var(--accent-glow);
 }
 .adjust .status,
 .adjust .cents {
@@ -207,7 +207,7 @@
 .input-line {
   height: 4px;
   width: 102px;
-  background: #33373d;
+  background: var(--line);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -231,7 +231,7 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  box-shadow: inset 0 0 0 1.5px var(--accent), inset 0 0 34px #9bdec655;
+  box-shadow: inset 0 0 0 1.5px var(--accent), inset 0 0 34px var(--accent-glow);
 }
 .tuned .meter::after {
   animation: done-flash 0.9s ease-out;
@@ -260,8 +260,8 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes done-zone {
-  0%, 100% { background: #9bdec614; }
-  25% { background: #9bdec64d; }
+  0%, 100% { background: var(--accent-zone); }
+  25% { background: var(--accent-glow); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tuned .meter::after,

@@ -16,10 +16,16 @@ import { createAudioEngine } from '../infrastructure/audio/factory';
 import { BrowserStorage } from '../infrastructure/storage/browserStorage';
 
 export type TunerMode = 'idle' | 'starting' | 'live' | 'demo';
+export type ThemePreference = 'system' | 'dark' | 'light';
+const DEFAULT_THEME: ThemePreference = 'dark';
+const validateTheme = (value: unknown): ThemePreference =>
+  value === 'system' || value === 'light' ? value : DEFAULT_THEME;
+
 interface TunerState {
   mode: TunerMode;
   settings: Settings;
   look: Look;
+  theme: ThemePreference;
   presets: Preset[];
   preset: Preset;
   selected: number;
@@ -40,6 +46,7 @@ export const useTunerStore = create<TunerState>(() => ({
   mode: 'idle',
   settings: validateSettings(repository.read('settings', DEFAULTS)),
   look: validateLook(repository.read('look', DEFAULT_LOOK)),
+  theme: validateTheme(repository.read<unknown>('theme', DEFAULT_THEME)),
   presets,
   preset: initialPreset,
   selected: 0,
@@ -261,6 +268,11 @@ export const tunerActions = {
     repository.write('look', look);
     set({ look });
   },
+  setTheme(preference: ThemePreference) {
+    const theme = validateTheme(preference);
+    repository.write('theme', theme);
+    set({ theme });
+  },
   updateSettings(patch: Partial<Settings>) {
     const settings = validateSettings({ ...get().settings, ...patch });
     repository.write('settings', settings);
@@ -273,6 +285,7 @@ export const tunerActions = {
   },
   resetSettings() {
     this.updateSettings({ ...DEFAULTS });
+    this.setTheme(DEFAULT_THEME);
   },
 };
 export function currentLabel() {
