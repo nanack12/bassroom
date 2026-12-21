@@ -3,7 +3,13 @@ import { tunerActions, useTunerStore } from '../application/tunerStore';
 import type { Settings } from '../domain/tuning';
 import { Dialog } from '../components/Dialog';
 
-export function SettingsDialog({ onClose }: { onClose: () => void }) {
+export function SettingsDialog({
+  onClose,
+  onLook,
+}: {
+  onClose: () => void;
+  onLook: () => void;
+}) {
   const settings = useTunerStore((s) => s.settings),
     [reference, setReference] = useState(String(settings.reference));
   const commit = () => {
@@ -20,6 +26,13 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   ];
   return (
     <Dialog title="설정" onClose={onClose}>
+      <button className="setting setting-link" onClick={onLook}>
+        <span>
+          <strong>베이스 꾸미기</strong>
+          <small>헤드 모양, 도색, 지판, 하드웨어, 방향</small>
+        </span>
+        <span aria-hidden="true">›</span>
+      </button>
       <label className="setting">
         <span>
           <strong>기준음 A4</strong>

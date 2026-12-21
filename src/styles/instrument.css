@@ -12,6 +12,9 @@
   max-width: 286px;
   filter: drop-shadow(0 12px 20px #0004);
 }
+.headstock.mirror svg {
+  transform: scaleX(-1);
+}
 .headstock svg {
   width: 100%;
   height: auto;

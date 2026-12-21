@@ -1,10 +1,12 @@
 # bassroom. v0.2
 
-베이스 전용 React + TypeScript + Vite 웹 앱. 4·5·6현 자동/수동 튜닝, 커스텀 프리셋, 기준음·감도·허용 오차 설정, 로컬 마이크 처리 및 데모를 제공한다. UI는 기존 독자적 그래파이트 헤드스톡 시안을 유지한다.
+베이스 전용 React + TypeScript + Vite 웹 앱. 4·5·6현 자동/수동 튜닝, 커스텀 프리셋, 기준음·감도·허용 오차 설정, 로컬 마이크 처리 및 데모를 제공한다. 설정에서 헤드 모양과 도색, 지판, 하드웨어, 좌우 방향을 선택할 수 있다.
 
 [bassroom. 웹 튜너 열기](https://nanack12.github.io/bassroom/)
 
-iPhone에서는 Safari로 웹 튜너를 열고 공유 메뉴에서 홈 화면에 추가할 수 있다. `main`에 푸시하면 GitHub Actions가 테스트와 빌드를 거쳐 웹 앱을 GitHub Pages에 배포한다.
+iPhone에서는 Safari로 웹 튜너를 열고 공유 메뉴에서 홈 화면에 추가할 수 있다. `main`에 푸시하면 GitHub Actions가 같은 커밋에서 웹 앱과 Chrome 확장 프로그램을 빌드하고 두 결과물을 한 번에 GitHub Pages에 배포한다.
+
+[Chrome 확장 프로그램 ZIP 다운로드](https://nanack12.github.io/bassroom/bassroom-chrome.zip). 압축을 풀고 `chrome://extensions`에서 개발자 모드를 켠 뒤 **압축해제된 확장 프로그램을 로드합니다**를 눌러 `manifest.json`이 들어 있는 폴더를 선택한다.
 
 ## 개발
 

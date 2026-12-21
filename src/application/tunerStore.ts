@@ -10,6 +10,7 @@ import {
   type Settings,
 } from '../domain/tuning';
 import type { PitchListener } from './ports';
+import { DEFAULT_LOOK, validateLook, type Look } from '../domain/bassLook';
 import { TunerSession, type TuningReading } from './tunerSession';
 import { createAudioEngine } from '../infrastructure/audio/factory';
 import { BrowserStorage } from '../infrastructure/storage/browserStorage';
@@ -18,6 +19,7 @@ export type TunerMode = 'idle' | 'starting' | 'live' | 'demo';
 interface TunerState {
   mode: TunerMode;
   settings: Settings;
+  look: Look;
   presets: Preset[];
   preset: Preset;
   selected: number;
@@ -37,6 +39,7 @@ const initialPreset = presets.find((p) => p.id === repository.read('preset', 'st
 export const useTunerStore = create<TunerState>(() => ({
   mode: 'idle',
   settings: validateSettings(repository.read('settings', DEFAULTS)),
+  look: validateLook(repository.read('look', DEFAULT_LOOK)),
   presets,
   preset: initialPreset,
   selected: 0,
@@ -251,6 +254,12 @@ export const tunerActions = {
     set({ presets: next });
     if (s.preset.id === id)
       this.selectPreset(PRESETS.find((p) => p.id === `std${preset.notes.length}`) ?? PRESETS[0]);
+  },
+  // Cosmetic only: must not reset the tuning session or the microphone.
+  setLook(patch: Partial<Look>) {
+    const look = validateLook({ ...get().look, ...patch });
+    repository.write('look', look);
+    set({ look });
   },
   updateSettings(patch: Partial<Settings>) {
     const settings = validateSettings({ ...get().settings, ...patch });

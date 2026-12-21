@@ -5,10 +5,11 @@ import { noteLabel, type StringCount } from './domain/tuning';
 import { ChevronIcon, MicIcon, SettingsIcon } from './components/Icons';
 import { Instrument } from './components/Instrument';
 import { TunerGauge } from './components/TunerGauge';
+import { LookDialog } from './pages/LookDialog';
 import { CustomDialog, PresetDialog } from './pages/PresetDialog';
 import { SettingsDialog } from './pages/SettingsDialog';
 
-type Screen = 'preset' | 'settings' | 'custom' | null;
+type Screen = 'preset' | 'settings' | 'custom' | 'look' | null;
 export default function App() {
   const { preset, settings, auto, mode, demoCents } = useTunerStore(
     useShallow((s) => ({
@@ -147,7 +148,10 @@ export default function App() {
           onDone={() => setScreen(null)}
         />
       )}
-      {screen === 'settings' && <SettingsDialog onClose={() => setScreen(null)} />}
+      {screen === 'settings' && (
+        <SettingsDialog onClose={() => setScreen(null)} onLook={() => setScreen('look')} />
+      )}
+      {screen === 'look' && <LookDialog onClose={() => setScreen('settings')} />}
     </>
   );
 }
