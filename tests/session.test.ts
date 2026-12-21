@@ -32,7 +32,7 @@ describe('tuning session', () => {
   it('clears stale reading after silence', () => {
     const s = new TunerSession();
     s.update(frame(e1), PRESETS[0], DEFAULTS, 0, true, 0);
-    expect(s.update(frame(null), PRESETS[0], DEFAULTS, 0, true, 150).hz).toBe(e1);
+    expect(s.update(frame(null), PRESETS[0], DEFAULTS, 0, true, 150).hz).toBeCloseTo(e1, 9);
     expect(s.update(frame(null), PRESETS[0], DEFAULTS, 0, true, 400).hz).toBeNull();
   });
   it('does not reward a dropout, a stalled timer or an out-of-tune last sample', () => {
@@ -50,7 +50,7 @@ describe('tuning session', () => {
     const s = new TunerSession();
     const read = (hz: number, t: number) => s.update(frame(hz), PRESETS[0], DEFAULTS, 0, true, t);
     read(e1, 0);
-    expect(read(e1 * 2, 50).hz).toBe(e1);
+    expect(read(e1 * 2, 50).hz).toBeCloseTo(e1, 9);
     expect(read(e1, 100).selected).toBe(0);
     expect(read(a1, 600).hz).toBeNull();
     expect(read(a1, 650).selected).toBe(1);

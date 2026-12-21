@@ -1,5 +1,5 @@
 import type { AudioEngine, PitchListener } from '../../application/ports';
-import { detectPitch } from '../../domain/pitch';
+import { detectPitchStable } from '../../domain/pitch';
 import type { Sensitivity } from '../../domain/tuning';
 
 export class WebAudioEngine implements AudioEngine {
@@ -106,7 +106,7 @@ export class WebAudioEngine implements AudioEngine {
   }
   private process(buffer: Float32Array) {
     if (!this.active || !this.context) return;
-    const frame = detectPitch(buffer, this.context.sampleRate, {
+    const frame = detectPitchStable(buffer, this.context.sampleRate, {
       minRms: this.minRms,
       harmonicFloor: this.harmonicFloor,
     });

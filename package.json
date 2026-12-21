@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "benchmark": "vite-node tests/benchmark.ts",
+    "benchmark:jitter": "vite-node tests/jitter.ts",
     "test:watch": "vitest",
     "native:sync": "npm --prefix native run sync"
   },

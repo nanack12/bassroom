@@ -126,17 +126,57 @@ export function detectPitch(
     rms,
   };
 }
+/** Window used for normal playing: ~171 ms, just over five periods of B0. */
+export const SHORT_WINDOW_SECONDS = 8192 / 48000;
+/** Notes below this are re-measured on a longer window, which holds more periods. */
+export const LOW_NOTE_HZ = 60;
+/**
+ * Detect on the newest short window; for low notes also try the whole (longer) buffer, whose
+ * pitch estimate wobbles about half as much. The long result is only used when it agrees with
+ * the short one, so a note change inside the long window can never drag the reading away.
+ */
+export function detectPitchStable(
+  samples: Float32Array,
+  sampleRate: number,
+  options?: PitchOptions,
+): PitchFrame | null {
+  const shortLength = Math.round(sampleRate * SHORT_WINDOW_SECONDS);
+  const recent = samples.length > shortLength ? samples.subarray(samples.length - shortLength) : samples;
+  const frame = detectPitch(recent, sampleRate, options);
+  if (!frame?.frequency || frame.frequency >= LOW_NOTE_HZ || recent === samples) return frame;
+  const long = detectPitch(samples, sampleRate, options);
+  if (
+    long?.frequency &&
+    long.confidence >= 0.75 &&
+    Math.abs(1200 * Math.log2(long.frequency / frame.frequency)) < 40
+  )
+    return { frequency: long.frequency, confidence: long.confidence, rms: frame.rms };
+  return frame;
+}
+/**
+ * Median of the last frames (drops outliers), then an exponential average that follows quickly
+ * when the pitch really moves (turning a peg) but averages hard while it only wobbles.
+ * Works in cents so the same constants suit every string.
+ */
 export class PitchSmoother {
   private frames: number[] = [];
+  private level: number | null = null;
   reset() {
     this.frames = [];
+    this.level = null;
   }
   add(hz: number): number {
+    const cents = 1200 * Math.log2(hz);
     const prev = this.frames.at(-1);
-    if (prev && Math.abs(1200 * Math.log2(hz / prev)) > 80) this.reset();
-    this.frames.push(hz);
+    if (prev !== undefined && Math.abs(cents - prev) > 80) this.reset();
+    this.frames.push(cents);
     if (this.frames.length > 5) this.frames.shift();
-    const ordered = [...this.frames].sort((a, b) => a - b);
-    return ordered[Math.floor(ordered.length / 2)];
+    const median = [...this.frames].sort((a, b) => a - b)[Math.floor(this.frames.length / 2)];
+    if (this.level === null) this.level = median;
+    else {
+      const gap = median - this.level;
+      this.level += Math.max(0.1, Math.min(1, Math.abs(gap) / 12)) * gap;
+    }
+    return 2 ** (this.level / 1200);
   }
 }
