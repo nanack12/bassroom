@@ -14,16 +14,17 @@ const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
 function applyTheme() {
-  const { theme } = useTunerStore.getState();
+  const { theme, palette } = useTunerStore.getState();
   const root = document.documentElement;
   root.dataset.theme = theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : theme;
+  root.dataset.palette = palette;
   if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 
 applyTheme();
 systemTheme.addEventListener('change', applyTheme);
 useTunerStore.subscribe((state, previous) => {
-  if (state.theme !== previous.theme) applyTheme();
+  if (state.theme !== previous.theme || state.palette !== previous.palette) applyTheme();
 });
 
 createRoot(document.getElementById('root')!).render(

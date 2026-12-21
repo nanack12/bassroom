@@ -53,7 +53,7 @@
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 4px 22px var(--accent-zone);
+  box-shadow: 0 4px 22px var(--accent-surface);
 }
 .string.active small {
   color: var(--accent-ink);
@@ -67,8 +67,8 @@
   100% { transform: scale(1); }
 }
 .string.done:not(.active) {
-  border-color: var(--accent-border);
-  color: var(--accent);
+  border-color: var(--tuned-border);
+  color: var(--tuned);
 }
 .headstock .wire {
   transition: stroke 0.2s;

@@ -88,9 +88,9 @@
   width: 6%;
   top: 9px;
   height: 57px;
-  background: var(--accent-zone);
-  border-left: 1px solid var(--accent-zone-edge);
-  border-right: 1px solid var(--accent-zone-edge);
+  background: var(--tuned-zone);
+  border-left: 1px solid var(--tuned-zone-edge);
+  border-right: 1px solid var(--tuned-zone-edge);
 }
 .ticks {
   position: absolute;
@@ -112,7 +112,7 @@
   background: var(--tick-major);
 }
 .ticks i.center {
-  background: var(--accent);
+  background: var(--tuned);
   width: 2px;
   height: 31px;
 }
@@ -187,11 +187,11 @@
 .tuned .note,
 .tuned .cents,
 .tuned .status {
-  color: var(--accent);
+  color: var(--tuned);
 }
 .tuned .needle {
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent-glow);
+  background: var(--tuned);
+  box-shadow: 0 0 12px var(--tuned-glow);
 }
 .adjust .status,
 .adjust .cents {
@@ -231,7 +231,7 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  box-shadow: inset 0 0 0 1.5px var(--accent), inset 0 0 34px var(--accent-glow);
+  box-shadow: inset 0 0 0 1.5px var(--tuned), inset 0 0 34px var(--tuned-glow);
 }
 .tuned .meter::after {
   animation: done-flash 0.9s ease-out;
@@ -260,8 +260,8 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes done-zone {
-  0%, 100% { background: var(--accent-zone); }
-  25% { background: var(--accent-glow); }
+  0%, 100% { background: var(--tuned-zone); }
+  25% { background: var(--tuned-glow); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tuned .meter::after,

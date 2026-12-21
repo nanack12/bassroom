@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { tunerActions, useTunerStore, type ThemePreference } from '../application/tunerStore';
+import { PALETTES, tunerActions, useTunerStore, type Palette, type ThemePreference } from '../application/tunerStore';
 import type { Settings } from '../domain/tuning';
 import { Dialog } from '../components/Dialog';
 
@@ -12,6 +12,7 @@ export function SettingsDialog({
 }) {
   const settings = useTunerStore((s) => s.settings),
     theme = useTunerStore((s) => s.theme),
+    palette = useTunerStore((s) => s.palette),
     [reference, setReference] = useState(String(settings.reference));
   const commit = () => {
     const value = Number(reference);
@@ -40,6 +41,12 @@ export function SettingsDialog({
           <option value="system">시스템 설정</option>
           <option value="dark">어둡게</option>
           <option value="light">밝게</option>
+        </select>
+      </label>
+      <label className="setting">
+        <strong>강조색</strong>
+        <select value={palette} onChange={(e) => tunerActions.setPalette(e.target.value as Palette)}>
+          {Object.entries(PALETTES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
       </label>
       <label className="setting">

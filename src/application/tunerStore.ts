@@ -20,12 +20,18 @@ export type ThemePreference = 'system' | 'dark' | 'light';
 const DEFAULT_THEME: ThemePreference = 'dark';
 const validateTheme = (value: unknown): ThemePreference =>
   value === 'system' || value === 'light' ? value : DEFAULT_THEME;
+export const PALETTES = { mint: '민트', blue: '블루', violet: '바이올렛', copper: '코퍼' } as const;
+export type Palette = keyof typeof PALETTES;
+const DEFAULT_PALETTE: Palette = 'mint';
+const validatePalette = (value: unknown): Palette =>
+  typeof value === 'string' && Object.hasOwn(PALETTES, value) ? (value as Palette) : DEFAULT_PALETTE;
 
 interface TunerState {
   mode: TunerMode;
   settings: Settings;
   look: Look;
   theme: ThemePreference;
+  palette: Palette;
   presets: Preset[];
   preset: Preset;
   selected: number;
@@ -47,6 +53,7 @@ export const useTunerStore = create<TunerState>(() => ({
   settings: validateSettings(repository.read('settings', DEFAULTS)),
   look: validateLook(repository.read('look', DEFAULT_LOOK)),
   theme: validateTheme(repository.read<unknown>('theme', DEFAULT_THEME)),
+  palette: validatePalette(repository.read<unknown>('palette', DEFAULT_PALETTE)),
   presets,
   preset: initialPreset,
   selected: 0,
@@ -273,6 +280,11 @@ export const tunerActions = {
     repository.write('theme', theme);
     set({ theme });
   },
+  setPalette(preference: Palette) {
+    const palette = validatePalette(preference);
+    repository.write('palette', palette);
+    set({ palette });
+  },
   updateSettings(patch: Partial<Settings>) {
     const settings = validateSettings({ ...get().settings, ...patch });
     repository.write('settings', settings);
@@ -286,6 +298,7 @@ export const tunerActions = {
   resetSettings() {
     this.updateSettings({ ...DEFAULTS });
     this.setTheme(DEFAULT_THEME);
+    this.setPalette(DEFAULT_PALETTE);
   },
 };
 export function currentLabel() {
