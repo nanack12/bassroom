@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { FINISHES, HARDWARE, NECKS, type HardwareId, type Look } from '../domain/bassLook';
 import type { StringCount } from '../domain/tuning';
+import { FinishOverlay } from './FinishOverlay';
 
 interface Geometry {
   size: readonly [width: number, height: number];
@@ -93,6 +94,7 @@ export function SplitHeadstock({ count, selected, look }: { count: StringCount; 
         })}
         <path d={outline} fill={fill('face')} stroke={finish.edge} strokeWidth={unit} />
         <path d={outline} fill={fill('grain')} />
+        <FinishOverlay uid={uid} d={outline} finish={finish} />
         <path d={`M${left} ${nutY}H${right}L${right + unit} ${height}H${left - unit}Z`} fill={fill('neck')} />
         {[0.44, 0.84].map((fraction) => (
           <path key={fraction} d={`M${left} ${nutY + (height - nutY) * fraction}H${right}`}

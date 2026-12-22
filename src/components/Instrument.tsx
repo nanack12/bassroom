@@ -3,6 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { tunerActions, useTunerStore } from '../application/tunerStore';
 import { FINISHES, HARDWARE, NECKS, type Look } from '../domain/bassLook';
 import { frequency, noteLabel } from '../domain/tuning';
+import { FinishOverlay } from './FinishOverlay';
 import { SplitHeadstock } from './SplitHeadstock';
 
 interface HeadstockProps {
@@ -121,6 +122,11 @@ function InlineHeadstock({
         stroke="#0b0c0d"
         opacity=".7"
         strokeWidth="2.5"
+      />
+      <FinishOverlay
+        uid={uid}
+        d="M90 343 L90 260 Q90 246 73 235 L54 222 Q48 217 53 202 L66 143 L80 82 Q84 60 80 49 Q76 37 83 27 Q92 14 116 8 L146 4 Q174 0 177 24 Q177 40 164 54 Q155 64 157 84 L166 192 Q170 211 153 232 Q144 244 144 260 L144 343 Z"
+        finish={finish}
       />
       <path d="M90 259H144V344H90Z" fill={fill('neck')} />
       <rect x="90" y="259" width="54" height="85" fill={fill('grain')} />
